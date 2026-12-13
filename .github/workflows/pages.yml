@@ -1,0 +1,71 @@
+name: Build and publish mathematical art
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'artworks/**'
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: mathematical-art-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU training dependencies
+        run: |
+          python -m pip install numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Train and export MNIST decoder
+        run: python artworks/001-variational-landscape/train.py --device cpu --epochs 8 --out output
+      - name: Verify and assemble gallery
+        run: |
+          cp output/manifold.json.gz output/summary.json docs/works/001/
+          python - <<'PY'
+          import gzip,json,base64,math,hashlib,pathlib
+          p=pathlib.Path('docs/works/001/manifold.json.gz')
+          d=json.loads(gzip.decompress(p.read_bytes()))
+          s=json.loads(p.with_name('summary.json').read_text())
+          n=d['grid']
+          assert d['dataset']=='MNIST' and d['epochs']==8
+          assert len(d['coordinates'])==len(d['area'])==n*n
+          assert all(len(v)==3 and all(math.isfinite(x) for x in v) for v in d['coordinates'])
+          assert all(math.isfinite(x) and x>=0 for x in d['area'])
+          assert len(base64.b64decode(d['previews']))==n*n*d['preview_size']**2
+          assert s['data_sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+          print(s)
+          PY
+          node --check docs/works/001/viewer.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trained-manifold
+          path: |
+            output/manifold.json.gz
+            output/summary.json
+            output/vae.pt
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
