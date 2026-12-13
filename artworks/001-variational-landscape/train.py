@@ -7,7 +7,7 @@ from torch.nn import functional as F
 
 FILES = {
     "train-images-idx3-ubyte.gz": ("f68b3c2dcbeaaa9fbdd348bbdeb94873", 60000),
-    "t10k-images-idx3-ubyte.gz": ("9fb629c4189551a2d022fa330f9573f3d", 10000),
+    "t10k-images-idx3-ubyte.gz": ("9fb629c4189551a2d022fa330f9573f3", 10000),
 }
 MIRRORS = [
     "https://ossci-datasets.s3.amazonaws.com/mnist/",

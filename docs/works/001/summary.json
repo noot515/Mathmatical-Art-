@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "dataset": "MNIST",
+  "seed": 515,
+  "grid": 45,
+  "extent": 3.0,
+  "latent_dim": 2,
+  "observation_dim": 784,
+  "preview_size": 14,
+  "pca_variance_ratio": [
+    0.2918817400932312,
+    0.17675243318080902,
+    0.13490159809589386
+  ],
+  "epochs": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_neg_elbo": 239.1851,
+      "test_neg_elbo_mc": 195.0304,
+      "test_bce_mc": 191.06,
+      "test_kl": 3.9704
+    },
+    {
+      "epoch": 2,
+      "train_neg_elbo": 187.1409,
+      "test_neg_elbo_mc": 179.6667,
+      "test_bce_mc": 175.66,
+      "test_kl": 4.0067
+    },
+    {
+      "epoch": 3,
+      "train_neg_elbo": 175.1808,
+      "test_neg_elbo_mc": 171.1878,
+      "test_bce_mc": 166.8785,
+      "test_kl": 4.3093
+    },
+    {
+      "epoch": 4,
+      "train_neg_elbo": 168.5553,
+      "test_neg_elbo_mc": 166.8049,
+      "test_bce_mc": 162.1437,
+      "test_kl": 4.6612
+    },
+    {
+      "epoch": 5,
+      "train_neg_elbo": 165.1697,
+      "test_neg_elbo_mc": 164.0574,
+      "test_bce_mc": 159.2684,
+      "test_kl": 4.789
+    },
+    {
+      "epoch": 6,
+      "train_neg_elbo": 162.0709,
+      "test_neg_elbo_mc": 160.1377,
+      "test_bce_mc": 155.0089,
+      "test_kl": 5.1289
+    },
+    {
+      "epoch": 7,
+      "train_neg_elbo": 158.9489,
+      "test_neg_elbo_mc": 157.7313,
+      "test_bce_mc": 152.3522,
+      "test_kl": 5.3791
+    },
+    {
+      "epoch": 8,
+      "train_neg_elbo": 156.9713,
+      "test_neg_elbo_mc": 156.0179,
+      "test_bce_mc": 150.6142,
+      "test_kl": 5.4037
+    }
+  ],
+  "metric_method": "central finite differences in 784D; epsilon=0.025",
+  "device": "cuda",
+  "training_count": 60000,
+  "test_count": 10000,
+  "vertices": 2025,
+  "faces": 3872,
+  "local_area_range": [
+    2.5525619983673096,
+    30.666900634765625
+  ],
+  "data_sha256": "369ba2558a307fdf8144363626596331d424daf7e5adc52873588f48625a6052"
+}
