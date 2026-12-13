@@ -25,7 +25,7 @@ Open http://localhost:8000. Use a modern browser supporting Canvas and Decompres
 
 ## Publish
 
-In Settings → Pages, choose Deploy from a branch, then main and /docs, and Save. Alternatively choose GitHub Actions if using a configured Pages deployment workflow. Expected URL: https://noot515.github.io/Mathmatical-Art-/ (availability depends on repository Pages settings).
+In Settings → Pages, choose Deploy from a branch, then main and /docs, and Save. Training and export run on the Jetson (or another local machine); no custom Actions workflow is used. Commit and push only the two exported files in `docs/works/001/`. Expected URL: https://noot515.github.io/Mathmatical-Art-/ (availability depends on repository Pages settings).
 
 ## Add a new artwork
 
