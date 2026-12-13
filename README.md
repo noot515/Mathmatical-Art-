@@ -10,7 +10,11 @@ A two-dimensional variational autoencoder learns MNIST image probabilities. A re
 - [Exhibit and training code](artworks/001-variational-landscape/)
 - [GitHub Pages settings](https://github.com/noot515/Mathmatical-Art-/settings/pages)
 
-## Reproduce
+## 002 — Probability Rivers
+
+A conditional flow-matching network transports Gaussian noise into three synthetic distributions. Time forms the third dimension of the particle sculptures. [Exhibit and training instructions](artworks/002-probability-rivers/).
+
+## Reproduce exhibit 001
 
 With Python 3.10+, PyTorch and NumPy installed (use NVIDIA's compatible PyTorch build on Jetson):
 
@@ -25,7 +29,7 @@ Open http://localhost:8000. Use a modern browser supporting Canvas and Decompres
 
 ## Publish
 
-In Settings → Pages, choose Deploy from a branch, then main and /docs, and Save. Training and export run on the Jetson (or another local machine); no custom Actions workflow is used. Commit and push only the two exported files in `docs/works/001/`. Expected URL: https://noot515.github.io/Mathmatical-Art-/ (availability depends on repository Pages settings).
+In Settings → Pages, choose Deploy from a branch, then main and /docs, and Save. Training and export run on the Jetson (or another local machine); no custom Actions workflow is used. Commit and push the intended exhibit's exported web assets, source and metadata; keep model checkpoints local. Expected URL: https://noot515.github.io/Mathmatical-Art-/ (availability depends on repository Pages settings).
 
 ## Add a new artwork
 

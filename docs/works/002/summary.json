@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "method": "Conditional flow matching; independent Gaussian-target pairs; straight-line training interpolants; midpoint ODE integration",
+  "seed": 515,
+  "device": "cuda",
+  "torch": "2.8.0a0+34c6371d24.nv25.08",
+  "training_steps": 3600,
+  "batch_size": 1024,
+  "particles": 512,
+  "frames": 65,
+  "history": [
+    {
+      "step": 300,
+      "train_mse": 1.8178528694311777,
+      "validation_mse": 1.7004857063293457
+    },
+    {
+      "step": 600,
+      "train_mse": 1.6971300760904948,
+      "validation_mse": 1.7090134620666504
+    },
+    {
+      "step": 900,
+      "train_mse": 1.691478971640269,
+      "validation_mse": 1.692976474761963
+    },
+    {
+      "step": 1200,
+      "train_mse": 1.6826276648044587,
+      "validation_mse": 1.6251170635223389
+    },
+    {
+      "step": 1500,
+      "train_mse": 1.6709730891386667,
+      "validation_mse": 1.66464364528656
+    },
+    {
+      "step": 1800,
+      "train_mse": 1.6661106586456298,
+      "validation_mse": 1.6451623439788818
+    },
+    {
+      "step": 2100,
+      "train_mse": 1.6618164892991383,
+      "validation_mse": 1.6134932041168213
+    },
+    {
+      "step": 2400,
+      "train_mse": 1.6514031350612641,
+      "validation_mse": 1.6768338680267334
+    },
+    {
+      "step": 2700,
+      "train_mse": 1.653425675233205,
+      "validation_mse": 1.6107325553894043
+    },
+    {
+      "step": 3000,
+      "train_mse": 1.6494590497016908,
+      "validation_mse": 1.6697498559951782
+    },
+    {
+      "step": 3300,
+      "train_mse": 1.6460621146361034,
+      "validation_mse": 1.6640560626983643
+    },
+    {
+      "step": 3600,
+      "train_mse": 1.645630458990733,
+      "validation_mse": 1.7206552028656006
+    }
+  ],
+  "targets": [
+    {
+      "name": "spiral",
+      "title": "Twin spiral",
+      "baseline_sw1": 0.10409126430749893,
+      "generated_sw1": 0.06547761708498001,
+      "target_sampling_sw1": 0.03545878082513809,
+      "integration_refinement_mean_l2": 2.8457779990276322e-05,
+      "max_abs_coordinate": 3.8061628341674805,
+      "sha256": "bfef8f3a2ffbb55e89195736f7c59e3d6eb4fc21f429990647edf59c2f1e4b9e"
+    },
+    {
+      "name": "rings",
+      "title": "Concentric rings",
+      "baseline_sw1": 0.09496823698282242,
+      "generated_sw1": 0.07451286166906357,
+      "target_sampling_sw1": 0.05652390420436859,
+      "integration_refinement_mean_l2": 2.6491572498343885e-05,
+      "max_abs_coordinate": 3.880460023880005,
+      "sha256": "eddb3a6639d804b70e6967ea0fe00c5ff4973ac494d2b255a5ce5d5c7fa69088"
+    },
+    {
+      "name": "petals",
+      "title": "Eight petals",
+      "baseline_sw1": 0.37252360582351685,
+      "generated_sw1": 0.07001534104347229,
+      "target_sampling_sw1": 0.044884540140628815,
+      "integration_refinement_mean_l2": 5.681010952685028e-05,
+      "max_abs_coordinate": 3.9138457775115967,
+      "sha256": "77d7be98fcd11747277d3e31d61fa4bad2ff1edec715c6cc7b1e0e870629cafd"
+    }
+  ],
+  "elapsed_seconds": 55.77331805229187,
+  "density_method": "log p0 minus integrated divergence, central differences epsilon=0.002; approximate model density, not target density",
+  "evaluation": "Sliced W1, 128 fixed projection angles, 2048 fresh samples per distribution; sampling reference is independent target-target comparison"
+}
